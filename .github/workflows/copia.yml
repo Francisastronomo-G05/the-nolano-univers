@@ -1,0 +1,23 @@
+name: copia-instalador
+on:
+  push:
+    paths:
+      - '.github/workflows/copia.yml'
+permissions:
+  contents: write
+jobs:
+  copia:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copiar instalador desde la release
+        run: |
+          set -e
+          F="descarga/The Nolano Univers 20.4.9 Instalador.exe"
+          curl -fL -o "$F" "https://github.com/Francisastronomo-G05/the-nolano-univers/releases/download/v20.4.9/Nolano_20.4.9_instalador.exe"
+          echo "4eeaa76d523184c4c8df8e5079fc53d1a56e9819b66942c8674e09f3b95343ee  $F" | sha256sum -c -
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add "$F"
+          git commit -m "Copia del instalador 20.4.9 servida desde la web"
+          git push
